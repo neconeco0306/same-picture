@@ -55,11 +55,11 @@ def page(path, out, S, limit, total):
     for a, b in S:
         jpg, _ = run(['ffmpeg', '-v', 'error', '-ss', f'{(a + b) / 2:.2f}', '-i', name(path), '-map', '0:v:0', '-frames:v', '1', '-vf', "scale='min(240,iw)':-2", '-c:v', 'mjpeg', '-f', 'image2pipe', '-']) if b - a > limit else (b'', '')
         img = f'<img alt="" src="data:image/jpeg;base64,{base64.b64encode(jpg).decode()}">' if jpg else ''
-        rows.append(f'<li class="{"long" if b - a > limit else ""}"><span>{clock(a)} - {clock(b)}</span><b style="width:{(b - a) / top * 60:.1f}%"></b><i>{b - a:.1f} s</i>{img}</li>')
+        rows.append(f'<li class="{"long" if b - a > limit else ""}"><span>{clock(a)} - {clock(b)}</span><b style="width:{(b - a) / top * 50:.1f}%"></b><i>{b - a:.1f} s</i>{img}</li>')
     long = [b - a for a, b in S if b - a > limit]
     with open(out, 'w', encoding='utf-8') as g: g.write(f'''<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Same picture: {html.escape(os.path.basename(path))}</title>
 <style>:root{{color-scheme:light dark}}body{{font:16px/1.5 system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem}}ol{{list-style:none;padding:0}}li{{display:flex;align-items:center;gap:.6rem;min-height:1rem;font-variant-numeric:tabular-nums}}
-span{{width:7rem;white-space:nowrap;text-align:right}}b{{height:.5rem;background:#8a8f98;border-radius:2px;min-width:2px}}i{{font-style:normal;font-size:.85rem}}.long b{{background:#d9480f;height:1rem}}.long i{{font-weight:700;font-size:1rem}}img{{width:160px;border-radius:4px;margin:.3rem 0}}</style>
+span{{width:7rem;white-space:nowrap;text-align:right}}b{{height:.5rem;background:#8a8f98;border-radius:2px;min-width:2px}}i{{font-style:normal;font-size:.85rem;white-space:nowrap}}.long b{{background:#d9480f;height:1rem}}.long i{{font-weight:700;font-size:1rem}}img{{width:160px;border-radius:4px;margin:.3rem 0}}</style>
 <h1>{html.escape(os.path.basename(path))}</h1><p>{clock(total)} long, {len(S)} pictures. {len(long)} stay longer than {limit:g} seconds, {sum(long) / total * 100:.0f}% of the video.</p><ol>{"".join(rows)}</ol>''')
 
 def main(a):

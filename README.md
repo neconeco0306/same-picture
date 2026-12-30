@@ -6,10 +6,15 @@
 
 ```
 $ python3 same_picture.py video.mp4
-@@OUT@@
+0:44 long, 13 pictures, half of them shorter than 1.2 s
+2 stay longer than 8 s, 59% of the video
+      0:04 - 0:18   14.0 s  ##############
+      0:29 - 0:41   11.8 s  ############
 ```
 
 `--html report.html` also writes one page with a picture of each long part, so you can go straight to them in your editor.
+
+This is a small made-up video. The red square moves, but the picture stays the same for 14 seconds.
 
 ![Report](report.png)
 
@@ -45,6 +50,8 @@ It compares each moment with the moment when the picture started, not with the f
 - 8 seconds and 20% are my choices. I have no data that shows when viewers leave.
 - It looks at 4 frames a second at a very small size. Changes shorter than that, or in a small corner, are not seen.
 - It decodes the whole video, so a long full HD video takes minutes.
+
+I tried it on one 9-minute explainer video that I made. It found 25 parts over 8 seconds. I checked the longest one, 27 seconds: one diagram in which only a thin line grew. It took 2 minutes on a 4-core Mac that was busy.
 
 `python3 test/test.py` makes small videos with known answers and checks the result.
 
