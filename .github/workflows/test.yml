@@ -1,0 +1,17 @@
+name: test
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  test:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-24.04, windows-latest], python: ['3.9', '3.14'] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '${{ matrix.python }}' }
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+      - if: runner.os == 'Windows'
+        run: choco install -y --no-progress ffmpeg
+      - run: python test/test.py
